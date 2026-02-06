@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-auth/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-config/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-course/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-enrollment/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-eureka/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-payments/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-shared-events/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-student/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/microservice-teacher/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/springMicroservices/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

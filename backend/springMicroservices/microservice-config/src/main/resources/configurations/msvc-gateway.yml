@@ -1,0 +1,84 @@
+eureka:
+  client:
+    register-with-eureka: false
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: msvc-gateway
+  codec:
+    max-in-memory-size: 600MB
+  cloud:
+    gateway:
+      httpclient:
+        max-header-size: 500MB
+        connect-timeout: 1200000
+        response-timeout: 1200000
+        # Útil para transferencias grandes: evita que el cliente cierre la conexión prematuramente
+        pool:
+          type: fixed
+          max-connections: 500
+          acquire-timeout: 1200000
+            # Si usas filtros de CircuitBreaker en las rutas,
+            # necesitas esta sección en el GATEWAY, no solo en el course.yml
+#      default-filters:
+#        - name: CircuitBreaker
+#          args:
+#            name: default
+#            fallbackUri: forward:/fallback
+
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: students
+          uri:  ${URI_STUDENTS:http://localhost:8090}
+          predicates:
+            - Path=/api/student/**
+
+        - id: courses
+          uri: ${URI_COURSES:http://localhost:9090}
+          predicates:
+            - Path=/api/course/**
+
+        - id: users
+          uri: ${URI_USERS:http://localhost:8081}
+          predicates:
+            - Path=/api/user/**
+
+        - id: teachers
+          uri: ${URI_TEACHERS:http://localhost:9004}
+          predicates:
+            - Path=/api/teacher/**
+
+        - id: enrollment
+          uri: ${URI_ENROLLMENT:http://localhost:8083}
+          predicates:
+            - Path=/api/enrollment/**
+
+        - id: payment
+          uri: ${URI_PAYMENTS:http://localhost:8085}
+          predicates:
+            - Path=/api/payments/**
+
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        # Esto es vital: es el tiempo que el hilo del Gateway esperará
+        timeout-duration: 1200s
+        cancel-running-future: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.gateway: DEBUG # ${LOGGING_LEVEL_GATEWAY:INFO}
+    reactor.netty.http.client: DEBUG #  ${LOGGING_LEVEL_GATEWAY:INFO} averiguar si esta linea de codigo es necesaria o quitarla luego
+
+

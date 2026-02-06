@@ -1,0 +1,80 @@
+server:
+  port:  ${PORT:9090}
+  # TIEMPOS DE ESPERA DEL SERVIDOR (Ajustado a 20 minutos para subidas pesadas)
+  connection-timeout: 1200000
+  tomcat:
+    connection-timeout: 1200000
+    keep-alive-timeout: 1200000
+    max-swallow-size: 600MB
+    max-http-form-post-size: 600MB
+    threads:
+      max: 200
+      min-spare: 10
+
+spring:
+  application:
+    name: msvc-course
+
+  # CONFIGURACIÓN DE MULTIPART (Corregida la indentación)
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 550MB
+      file-size-threshold: 2KB
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url:  ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/coursesDb}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:123}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      pool-name: HikariPool
+      max-lifetime: 2000000
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+      # Cambiado a 'update' para no perder datos cada vez que reinicies
+    database: postgresql  #cambiar en producción por 'update'
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+# CONFIGURACIÓN DE CLOUD Y RESILIENCIA
+resilience4j:
+  timelimiter:
+    instances:
+      msvc-course:
+        timeout-duration: 1200s # 20 minutos
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+application:
+  cloudflare:
+    r2:
+      access-key: ${CLOUDFLARE_R2_ACCESS_KEY}
+      secret-key: $CLOUDFLARE_R2_SECRET_KEY}
+      endpoint: ${CLOUDFLARE_R2_ENDPOINT}
+      bucket-name: ${CLOUDFLARE_R2_BUCKET}
+      public-url: ${CLOUDFLARE_R2_PUBLIC_URL}
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+  client:
+    # Corregido: 'service-url' en lugar de 'server-url'
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web.multipart: DEBUG
+    org.apache.tomcat.util.http.fileupload: DEBUG
+    com.microservice.course: DEBUG

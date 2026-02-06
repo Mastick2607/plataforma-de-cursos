@@ -1,0 +1,46 @@
+server:
+  port: ${PORT:8081}
+spring:
+  application:
+    name: msvc-auth
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url:  ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/authdb}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop #cambiar en producción por 'update'
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+      # =========================================================
+      # CONFIGURACIÓN DE KAFKA (PRODUCTOR)
+      # =========================================================
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    producer:
+      # Serializador para convertir el objeto Java (UserCreatedEvent) a JSON
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # enabled: ${EUREKA_ENABLED:true} no se si esta propieda es necesaria preguntarle a la ia
+    server-url:
+      defaultZone:  ${EUREKA_URL:http://localhost:8761/eureka}
+# Configuración de logging para debugging
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.web: DEBUG
+    org.springframework.security.web.FilterChainProxy: DEBUG
+    org.springframework.security.web.access.intercept: DEBUG
+    com.microservice.auth: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

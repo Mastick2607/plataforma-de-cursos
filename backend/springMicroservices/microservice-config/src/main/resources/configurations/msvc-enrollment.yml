@@ -1,0 +1,55 @@
+server:
+  port: ${PORT:8083}
+spring:
+  application:
+    name: msvc-enrollment
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url:  ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/enrollmentdb}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  # ==========================================================
+  # CONFIGURACIÓN DE KAFKA AÑADIDA
+  # ==========================================================
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: enrollment-group
+      # Deserializador para el valor del mensaje (el objeto Java)
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            # 1. CONFIANZA: Permite que el consumidor acepte clases de estos paquetes
+            trusted.packages: "com.microservice.shared.event,com.microservice.payments.model.dto"
+
+            # 2. MAPEADO: Es preferible usar trusted.packages en lugar de default.type
+            # si compartes el DTO exacto. Si usas default.type, asegúrate que sea así:
+            value.default.type: "com.microservice.shared.event.CourseEnrollmentEventDTO"
+
+            # 3. COMPATIBILIDAD: Ignorar campos desconocidos para evitar que falle si un MS tiene un campo extra
+            use.type.headers: false
+# ==========================================================
+# FIN CONFIGURACIÓN DE KAFKA
+# ==========================================================
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    server-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+
+logging:
+  level:
+    org.hibernate.engine.jdbc.env.internal: DEBUG

@@ -1,0 +1,58 @@
+server:
+  port: ${PORT:8085}
+spring:
+  application:
+    name: msvc-payment
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url:  ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/paymentdb}
+    username:  ${SPRING_DATASOURCE_USERNAME:root}
+    password:  ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+  # ==========================================================
+  # CONFIGURACIÓN DE KAFKA AÑADIDA
+  # ==========================================================
+  kafka:
+    bootstrap-servers:  ${KAFKA_SERVERS:localhost:9092}
+    producer:
+      group-id: payment-group
+      # Serializador para convertir el objeto Java (UserCreatedEvent) a JSON
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#      properties:
+#        spring:
+#          json:
+#            # IMPORTANTE: Indica la clase exacta a la que debe mapear el JSON
+#            value:
+#              default:
+#                type: com.microservice.shared.event.CourseEnrollmentEventDTO
+# ==========================================================
+# FIN CONFIGURACIÓN DE KAFKA
+# ==========================================================
+stripe:
+  secretKey: ${STRIPE_SECRET}
+  webhook:
+    secret:  ${STRIPE_WEBHOOK}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 86400000
+
+app:
+  frontend:
+    url: ${URL_FRONT:http://localhost:4200}
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    server-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+
+logging:
+  level:
+    org.hibernate.engine.jdbc.env.internal: DEBUG # ${LOGGING_LEVEL_GATEWAY:INFO}

@@ -44,14 +44,14 @@ jwt:
 
 app:
   frontend:
-    url: ${URL_FRONT:http://localhost:4200}
+    url: ${URL_FRONT}
 
 eureka:
   instance:
     hostname: localhost
   client:
     server-url:
-      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+      defaultZone: ${EUREKA_URL}
 
 logging:
   level:

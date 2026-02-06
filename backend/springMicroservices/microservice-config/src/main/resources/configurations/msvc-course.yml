@@ -58,7 +58,7 @@ application:
   cloudflare:
     r2:
       access-key: ${CLOUDFLARE_R2_ACCESS_KEY}
-      secret-key: $CLOUDFLARE_R2_SECRET_KEY}
+      secret-key: ${CLOUDFLARE_R2_SECRET_KEY}
       endpoint: ${CLOUDFLARE_R2_ENDPOINT}
       bucket-name: ${CLOUDFLARE_R2_BUCKET}
       public-url: ${CLOUDFLARE_R2_PUBLIC_URL}
@@ -70,7 +70,7 @@ eureka:
   client:
     # Corregido: 'service-url' en lugar de 'server-url'
     service-url:
-      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+      defaultZone: ${EUREKA_URL}
 
 logging:
   level:
